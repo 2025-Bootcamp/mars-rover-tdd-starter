@@ -111,6 +111,43 @@ class MarsRoverTest {
         // Then
         assertEquals("(0, 0) S", rover.report());
     }
+    @Test
+    void test_from_north_turn_right() {
+        // Given
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+        // When
+        rover.execute("R");
+        // Then
+        assertEquals("(0, 0) E", rover.report());
+    }
+    @Test
+    void test_from_south_turn_right() {
+        // Given
+        MarsRover rover = new MarsRover(0, 0, Direction.S);
+        // When
+        rover.execute("R");
+        // Then
+        assertEquals("(0, 0) W", rover.report());
+    }
+    @Test
+    void test_from_east_turn_right() {
+        // Given
+        MarsRover rover = new MarsRover(0, 0, Direction.E);
+        // When
+        rover.execute("R");
+        // Then
+        assertEquals("(0, 0) S", rover.report());
+    }
+    @Test
+    void test_from_west_turn_right() {
+        // Given
+        MarsRover rover = new MarsRover(0, 0, Direction.W);
+        // When
+        rover.execute("R");
+        // Then
+        assertEquals("(0, 0) N", rover.report());
+    }
+
 
 
 
