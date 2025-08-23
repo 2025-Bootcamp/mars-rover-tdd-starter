@@ -20,6 +20,8 @@ public class MarsRover {
                 turnleft();
             }else if (command == 'R'){
                 turnRight();
+            }else{
+                throw new IllegalArgumentException("Wrong command");
             }
         }
     }

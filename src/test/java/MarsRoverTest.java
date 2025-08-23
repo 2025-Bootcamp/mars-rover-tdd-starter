@@ -2,6 +2,8 @@
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 class MarsRoverTest {
     @Test
     void test_move_forward_facing_north() {
@@ -157,6 +159,15 @@ class MarsRoverTest {
         // Then
         assertEquals("(1, 2) N", rover.report());
     }
+    @Test
+    void test_invalidCommandThrowsException() {
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            rover.execute("MABCD");
+        });
+        assertEquals("Wrong command", exception.getMessage());
+    }
+
 
 
 
