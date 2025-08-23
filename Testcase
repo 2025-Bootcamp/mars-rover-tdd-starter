@@ -1,0 +1,6 @@
+向前 Given：初始位置为 (0, 0)，方向朝N/S/E/W When：输入命令 "M" Then：位置变为 (0, 1)/(0,-1)/(1,0)/(-1,0)，方向不变
+向后 Given：初始位置为 (0, 0)，方向朝N/S/E/W When：输入命令 "B" Then：位置变为 (0, -1)/(0,1)/(-1,0)/(1,0)，方向为不变
+向左 Given：初始位置为 (0, 0)，方向朝N/S/E/W When：输入命令 "L" Then：位置不变，方向变为 W/E/N/S
+向右 Given：初始位置为 (0, 0)，方向朝N/S/E/W When：输入命令 "R" Then：位置不变，方向变为 E/W/S/N
+多个命令 Given：初始位置为 (0, 0)，方向朝N When：输入命令序列 "MRMLM" Then：最终位置为 (1, 2)，方向为 N
+错误命令 Given：初始位置为 (0, 0)，方向朝北 When：输入命令序列 "MABCD" Then：抛出异常“Wrong Command”
