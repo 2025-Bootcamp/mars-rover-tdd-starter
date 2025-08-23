@@ -14,7 +14,22 @@ public class MarsRover {
         for (char command : commands.toCharArray()) {
             if (command == 'M') {
                 moveForward();
+            }else if (command == 'B') {
+                moveBack();
             }
+
+        }
+    }
+
+    private void moveBack() {
+        if (direction == Direction.N) {
+            y -= 1;
+        }else if (direction == Direction.S){
+            y += 1;
+        }else if (direction == Direction.W){
+            x += 1;
+        }else if (direction == Direction.E){
+            x -= 1;
         }
     }
 
