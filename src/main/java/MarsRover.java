@@ -16,8 +16,21 @@ public class MarsRover {
                 moveForward();
             }else if (command == 'B') {
                 moveBack();
+            }else if (command == 'L') {
+                turnleft();
             }
+        }
+    }
 
+    private void turnleft() {
+        if (direction == Direction.N) {
+            direction = Direction.W;
+        }else if (direction == Direction.S){
+            direction = Direction.E;
+        }else if (direction == Direction.E){
+            direction = Direction.N;
+        }else if (direction == Direction.W){
+            direction = Direction.S;
         }
     }
 
