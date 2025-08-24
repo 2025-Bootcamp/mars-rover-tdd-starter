@@ -9,18 +9,24 @@ public class MarsRover {
         return String.format("(%d, %d) %s", position.getX(), position.getY(), position.getDirection());
     }
 
-    public void execute(String Commands) {
-        if (Commands.equals("M")) {
-            moveForward();
-        }
-        if (Commands.equals("B")) {
-            moveBackward();
-        }
-        if (Commands.equals("L")){
-            turnLeft();
-        }
-        if (Commands.equals("R")){
-            turnRight();
+    public void execute(String commands) {
+        for (char command : commands.toCharArray()) {
+            if (command == 'M') {
+                moveForward();
+                continue;
+            }
+            if (command == 'B') {
+                moveBackward();
+                continue;
+            }
+            if (command == 'L'){
+                turnLeft();
+                continue;
+            }
+            if (command == 'R'){
+                turnRight();
+                continue;
+            }
         }
     }
 
