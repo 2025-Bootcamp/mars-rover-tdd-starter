@@ -66,4 +66,17 @@ public class MarsRoverTest {
         // Then 报告状态应为 "(0, 0) E"
         assertEquals("(0, 0) E", rover.report());
     }
+
+    @Test
+    @DisplayName("四、批量执行命令")
+    void test_execute_multiple_commands() {
+        // Given 火星车在 (0, 0) 面向北方
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+
+        // When 执行命令 "MRMLM"
+        rover.execute("MRMLM");
+
+        // Then 报告状态应为 "(1, 2) N"
+        assertEquals("(1, 2) N", rover.report());
+    }
 }
