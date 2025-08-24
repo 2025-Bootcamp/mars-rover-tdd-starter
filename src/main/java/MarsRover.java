@@ -10,11 +10,14 @@ public class MarsRover {
     }
 
     public void execute(String Commands) {
-        if (Commands.equals("M")){
+        if (Commands.equals("M")) {
             moveForward();
         }
-        if (Commands.equals("B")){
+        if (Commands.equals("B")) {
             moveBackward();
+        }
+        if (Commands.equals("L")){
+            turnLeft();
         }
 
     }
@@ -27,12 +30,22 @@ public class MarsRover {
             case W -> position.setX(position.getX() - 1);
         }
     }
+
     private void moveBackward() {
         switch (position.getDirection()) {
             case N -> position.setY(position.getY() - 1);
             case E -> position.setX(position.getX() - 1);
             case S -> position.setY(position.getY() + 1);
             case W -> position.setX(position.getX() + 1);
+        }
+    }
+
+    private void turnLeft() {
+        switch (position.getDirection()) {
+            case N -> position.setDirection(Direction.W);
+            case W -> position.setDirection(Direction.S);
+            case S -> position.setDirection(Direction.E);
+            case E -> position.setDirection(Direction.N);
         }
     }
 }
