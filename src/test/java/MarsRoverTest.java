@@ -55,6 +55,7 @@ public class MarsRoverTest {
     }
 
     @Test
+    @DisplayName("三、方向转动")
     void test_turn_right_from_north() {
         // Given 火星车在 (0, 0) 面向北方
         MarsRover rover = new MarsRover(0, 0, Direction.N);

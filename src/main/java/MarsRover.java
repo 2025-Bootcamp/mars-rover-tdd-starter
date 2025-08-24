@@ -19,7 +19,9 @@ public class MarsRover {
         if (Commands.equals("L")){
             turnLeft();
         }
-
+        if (Commands.equals("R")){
+            turnRight();
+        }
     }
 
     private void moveForward() {
@@ -46,6 +48,15 @@ public class MarsRover {
             case W -> position.setDirection(Direction.S);
             case S -> position.setDirection(Direction.E);
             case E -> position.setDirection(Direction.N);
+        }
+    }
+
+    private void turnRight() {
+        switch (position.getDirection()) {
+            case N -> position.setDirection(Direction.E);
+            case E -> position.setDirection(Direction.S);
+            case S -> position.setDirection(Direction.W);
+            case W -> position.setDirection(Direction.N);
         }
     }
 }
