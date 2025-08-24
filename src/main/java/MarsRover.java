@@ -1,5 +1,8 @@
+import java.util.regex.Pattern;
+
 public class MarsRover {
     private final Position position;
+    private static final Pattern VALID_COMMANDS = Pattern.compile("^[MBLR]*$");
 
     MarsRover(int x, int y, Direction direction) {
         position = new Position(x, y, direction);
@@ -10,6 +13,10 @@ public class MarsRover {
     }
 
     public void execute(String commands) {
+        if (commands == null || !VALID_COMMANDS.matcher(commands).matches()) {
+            throw new IllegalArgumentException("命令包含非法字符，拒绝执行");
+        }
+
         for (char command : commands.toCharArray()) {
             if (command == 'M') {
                 moveForward();
