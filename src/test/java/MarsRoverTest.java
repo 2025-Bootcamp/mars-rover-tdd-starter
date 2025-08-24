@@ -40,4 +40,17 @@ public class MarsRoverTest {
         // Then 报告状态应为 "(0, -1) N"
         assertEquals("(0, -1) N", rover.report());
     }
+
+    @Test
+    @DisplayName("三、方向转动")
+    void test_turn_left_from_north() {
+        // Given
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+
+        // When
+        rover.execute("L");
+
+        // Then
+        assertEquals("(0, 0) W", rover.report());
+    }
 }
