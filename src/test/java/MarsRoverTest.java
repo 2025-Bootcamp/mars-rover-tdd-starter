@@ -29,6 +29,7 @@ public class MarsRoverTest {
     }
 
     @Test
+    @DisplayName("二、前后移动")
     void test_move_backward_north() {
         // Given 火星车在 (0, 0) 面向北方
         MarsRover rover = new MarsRover(0, 0, Direction.N);
