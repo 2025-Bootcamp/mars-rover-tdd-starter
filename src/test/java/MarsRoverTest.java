@@ -7,23 +7,24 @@ public class MarsRoverTest {
     @Test
     @DisplayName("一、汇报位置状态")
     void test_initial_position_and_direction() {
-        // Given
+        // Given 火星车在坐标 (0, 0) 面向北方
         MarsRover rover = new MarsRover(0, 0, Direction.N);
 
-        // When & Then
+        // When 创建火星车实例获取当前状态
+        // Then 报告状态应为 "(0, 0) N"
         assertEquals("(0, 0) N", rover.report());
     }
 
     @Test
     @DisplayName("二、前后移动")
     void test_move_forward_north() {
-        // Given
+        // Given 火星车在 (0, 0) 面向北方
         MarsRover rover = new MarsRover(0, 0, Direction.N);
 
-        // When
+        // When 执行命令 "M"
         rover.execute("M");
 
-        // Then
+        // Then 报告状态应为 "(0, 1) N"
         assertEquals("(0, 1) N", rover.report());
     }
 }
