@@ -44,13 +44,25 @@ public class MarsRoverTest {
     @Test
     @DisplayName("三、方向转动")
     void test_turn_left_from_north() {
-        // Given
+        // Given 火星车在 (0, 0) 面向北方
         MarsRover rover = new MarsRover(0, 0, Direction.N);
 
-        // When
+        // When 执行命令 "L"
         rover.execute("L");
 
-        // Then
+        // Then 报告状态应为 "(0, 0) W"
         assertEquals("(0, 0) W", rover.report());
+    }
+
+    @Test
+    void test_turn_right_from_north() {
+        // Given 火星车在 (0, 0) 面向北方
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+
+        // When 执行命令 "R"
+        rover.execute("R");
+
+        // Then 报告状态应为 "(0, 0) E"
+        assertEquals("(0, 0) E", rover.report());
     }
 }
