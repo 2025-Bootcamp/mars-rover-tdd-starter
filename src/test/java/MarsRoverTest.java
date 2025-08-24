@@ -13,4 +13,17 @@ public class MarsRoverTest {
         // When & Then
         assertEquals("(0, 0) N", rover.report());
     }
+
+    @Test
+    @DisplayName("二、前后移动")
+    void test_move_forward_north() {
+        // Given
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+
+        // When
+        rover.execute("M");
+
+        // Then
+        assertEquals("(0, 1) N", rover.report());
+    }
 }
