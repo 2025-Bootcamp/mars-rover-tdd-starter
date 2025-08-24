@@ -79,4 +79,16 @@ public class MarsRoverTest {
         // Then 报告状态应为 "(1, 2) N"
         assertEquals("(1, 2) N", rover.report());
     }
+
+    @Test
+    @DisplayName("五、处理无效指令")
+    void test_commands_with_invalid_command() {
+        // Given 火星车接收到无效命令（如 "X"）
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+
+        // When 执行包含无效命令的指令串
+        // Then 提示指令异常，拒绝执行
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> rover.execute("MXR"));
+        assertEquals("命令包含非法字符，拒绝执行", exception.getMessage());
+    }
 }
