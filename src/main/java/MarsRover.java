@@ -17,7 +17,7 @@ public class MarsRover {
             }else if (command == 'B') {
                 moveBack();
             }else if (command == 'L') {
-                turnleft();
+                turnLeft();
             }else if (command == 'R'){
                 turnRight();
             }else{
@@ -25,7 +25,22 @@ public class MarsRover {
             }
         }
     }
+    private void moveBack() {
+        move(-1);
+    }
 
+    private void moveForward() {
+        move(1);
+    }
+
+    private void move(int multiplier) {
+        switch (direction) {
+            case N -> y += multiplier;
+            case S -> y -= multiplier;
+            case W -> x -= multiplier;
+            case E -> x += multiplier;
+        }
+    }
     private void turnRight() {
         if (direction == Direction.N) {
             direction = Direction.E;
@@ -38,7 +53,7 @@ public class MarsRover {
         }
     }
 
-    private void turnleft() {
+    private void turnLeft() {
         if (direction == Direction.N) {
             direction = Direction.W;
         }else if (direction == Direction.S){
@@ -50,29 +65,7 @@ public class MarsRover {
         }
     }
 
-    private void moveBack() {
-        if (direction == Direction.N) {
-            y -= 1;
-        }else if (direction == Direction.S){
-            y += 1;
-        }else if (direction == Direction.W){
-            x += 1;
-        }else if (direction == Direction.E){
-            x -= 1;
-        }
-    }
 
-    private void moveForward() {
-        if (direction == Direction.N) {
-            y += 1;
-        }else if (direction == Direction.S){
-            y -= 1;
-        }else if (direction == Direction.W){
-            x -= 1;
-        }else if (direction == Direction.E){
-            x += 1;
-        }
-    }
 
     public String report() {
         return String.format("(%d, %d) %s", x, y, direction);
