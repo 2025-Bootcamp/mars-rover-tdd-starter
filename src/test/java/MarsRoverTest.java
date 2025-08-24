@@ -27,4 +27,16 @@ public class MarsRoverTest {
         // Then 报告状态应为 "(0, 1) N"
         assertEquals("(0, 1) N", rover.report());
     }
+
+    @Test
+    void test_move_backward_north() {
+        // Given 火星车在 (0, 0) 面向北方
+        MarsRover rover = new MarsRover(0, 0, Direction.N);
+
+        // When 执行命令 "B"
+        rover.execute("B");
+
+        // Then 报告状态应为 "(0, -1) N"
+        assertEquals("(0, -1) N", rover.report());
+    }
 }
